@@ -62,3 +62,31 @@ Route::middleware('auth:sanctum')->group(function () {
         return ['message' => 'Booking '.$data['status']];
     });
 });
+Route::middleware('auth:sanctum')->group(function () {
+    $find = fn ($r, $id) => \Illuminate\Support\Facades\DB::table('bookings')
+        ->where('id', $id)->where('user_id', $r->user()->id)->where('status', 'Requested');
+
+    Route::put('/bookings/{id}', function (\Illuminate\Http\Request $r, $id) use ($find) {
+        $data = $r->validate([
+            'start_date' => 'required|date|after_or_equal:today',
+            'end_date' => 'required|date|after_or_equal:start_date',
+        ]);
+        $booking = $find($r, $id)->first();
+        abort_unless($booking, 422, 'Only your requested bookings can be changed');
+
+        $taken = \Illuminate\Support\Facades\DB::table('bookings')
+            ->where('dress_id', $booking->dress_id)->where('id', '!=', $id)
+            ->whereNotIn('status', ['Rejected', 'Cancelled'])
+            ->where('start_date', '<=', $data['end_date'])
+            ->where('end_date', '>=', $data['start_date'])->exists();
+        abort_if($taken, 409, 'Dress is already booked for these dates');
+
+        $find($r, $id)->update($data + ['updated_at' => now()]);
+        return ['message' => 'Booking updated'];
+    });
+
+    Route::delete('/bookings/{id}', function (\Illuminate\Http\Request $r, $id) use ($find) {
+        abort_unless($find($r, $id)->delete(), 422, 'Only your requested bookings can be deleted');
+        return ['message' => 'Booking deleted'];
+    });
+});
