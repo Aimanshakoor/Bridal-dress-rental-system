@@ -51,7 +51,7 @@ Add your MySQL details to `.env` before `migrate`.
 
 **2. Start the frontend**
 ```
-cd frontend
+
 npm install
 npm run dev
 ```
