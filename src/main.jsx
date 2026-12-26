@@ -87,3 +87,23 @@ createRoot(document.getElementById('root')).render(<HashRouter><Routes>
   <Route path="/screens" element={<All/>}/>
   <Route path="*" element={<Navigate to="/home"/>}/>
 </Routes></HashRouter>);
+document.addEventListener('click', e => {
+  const el = e.target;
+  if (el.textContent !== 'View details' || el.closest('a')) return;
+  const pages = {
+    'Zarnigar Lehenga': '/dress-details',
+    'Mehrunisa Maxi': '/dress-details-mehrunisa-maxi',
+    'Basanti Gharara': '/dress-details-basanti-gharara',
+    'Noorjahan Peshwas': '/dress-details-noorjahan-peshwas',
+  };
+  const name = [...el.parentElement.children].find(c => pages[c.textContent] && c.style.left === el.style.left);
+  if (name) window.location.hash = pages[name.textContent];
+});
+document.addEventListener('click', e => {
+  if (e.target.textContent !== 'Check availability') return;
+  e.preventDefault();
+  e.stopPropagation();
+  const names = {'mehrunisa': 'Mehrunisa Maxi', 'basanti': 'Basanti Gharara', 'noorjahan': 'Noorjahan Peshwas'};
+  const key = Object.keys(names).find(k => window.location.hash.includes(k));
+  window.location.hash = '/availability?dress=' + encodeURIComponent(names[key] || 'Zarnigar Lehenga');
+}, true);
