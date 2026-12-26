@@ -40,6 +40,7 @@ You need Node.js, PHP, Composer and MySQL.
 
 **1. Start the backend**
 ```
+cd backend
 composer install
 copy .env.example .env
 php artisan key:generate
@@ -50,6 +51,7 @@ Add your MySQL details to `.env` before `migrate`.
 
 **2. Start the frontend**
 ```
+cd frontend
 npm install
 npm run dev
 ```
