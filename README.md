@@ -73,5 +73,5 @@ Then open `http://localhost:5173/#/log-in`
 - Some screens still show sample data
 
 ## Team
-- [Aiman Shakoor], [S2025065062]
-- Aiman Naseer
+- Aiman Shakoor S2025065062
+- Aiman Naseer  S2025065063
