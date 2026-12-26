@@ -39,3 +39,26 @@ Route::post('/bookings', function (\Illuminate\Http\Request $request) {
         return response()->json(['message' => 'Booking request created'], 201);
     });
 })->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->group(function () {
+    $list = fn () => \Illuminate\Support\Facades\DB::table('bookings')
+        ->join('dresses', 'dresses.id', '=', 'bookings.dress_id')
+        ->select('bookings.id', 'dresses.name as dress', 'start_date', 'end_date', 'status');
+
+    Route::get('/my-bookings', fn (\Illuminate\Http\Request $r) =>
+        $list()->where('user_id', $r->user()->id)->get());
+
+    Route::get('/admin/bookings', function (\Illuminate\Http\Request $r) use ($list) {
+        abort_unless($r->user()->role === 'admin', 403);
+        return $list()->get();
+    });
+
+    Route::post('/admin/bookings/{id}', function (\Illuminate\Http\Request $r, $id) {
+        abort_unless($r->user()->role === 'admin', 403);
+        $data = $r->validate(['status' => 'required|in:Accepted,Rejected']);
+        $done = \Illuminate\Support\Facades\DB::table('bookings')
+            ->where('id', $id)->where('status', 'Requested')
+            ->update($data + ['updated_at' => now()]);
+        abort_unless($done, 404, 'No pending booking with this id');
+        return ['message' => 'Booking '.$data['status']];
+    });
+});
