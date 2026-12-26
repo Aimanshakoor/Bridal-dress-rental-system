@@ -1,92 +1,38 @@
-import React from 'react';
-import {Link} from 'react-router-dom';
-import a4_jpg from '../assets/a4.jpg';
-import a1_jpg from '../assets/a1.jpg';
+import React, {useState} from 'react';
+import {Link, useSearchParams} from 'react-router-dom';
 
-export default function PageBooking(){
+export default function PageBooking() {
+  const [params] = useSearchParams();
+  const id = params.get('dress');
+  const [message, setMessage] = useState('');
+  const box = {padding: 10, borderRadius: 8, border: '1px solid #ccc'};
+
+  async function book(e) {
+    e.preventDefault();
+    try {
+      const res = await fetch('http://127.0.0.1:8000/api/bookings', {
+        method: 'POST',
+        headers: {Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token')},
+        body: JSON.stringify({dress_id: id, ...Object.fromEntries(new FormData(e.target))}),
+      });
+      const data = await res.json();
+      setMessage(res.status === 401 ? 'Please log in first' : data.message);
+    } catch {
+      setMessage('Server is not running');
+    }
+  }
+
   return (
-    <div style={{"position":"relative","width":1440,"height":1024,"margin":"0 auto","overflow":"hidden","background":"rgba(251,246,236,1)","borderRadius":"0px 0px 0px 0px"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":1440,"height":34,"background":"rgba(168,132,58,1)","borderRadius":"0px 0px 0px 0px"}}></div>
-      <div style={{"position":"absolute","left":560,"top":9,"width":299,"height":16,"fontSize":13,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(255,255,255,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Bridal dress rental across Pakistan, prices in PKR"}
-      </div>
-      <div style={{"position":"absolute","left":0,"top":34,"width":1440,"height":76,"background":"rgba(110,20,35,1)","borderRadius":"0px 0px 0px 0px"}}></div>
-      <Link to="/home" aria-label={"Noor Bridal"} style={{"position":"absolute","left":48,"top":52,"width":152,"height":39,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":152,"height":39,"fontSize":32,"fontFamily":"'Cormorant Garamond', sans-serif","fontWeight":600,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Noor Bridal"}
-      </div>
-      </Link>
-      <Link to="/home" aria-label={"Home"} style={{"position":"absolute","left":720,"top":64,"width":42,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":42,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Home"}
-      </div>
-      </Link>
-      <Link to="/collection" aria-label={"Collection"} style={{"position":"absolute","left":820,"top":64,"width":71,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":71,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Collection"}
-      </div>
-      </Link>
-      <Link to="/wishlist" aria-label={"Wishlist"} style={{"position":"absolute","left":920,"top":64,"width":55,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":55,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Wishlist"}
-      </div>
-      </Link>
-      <Link to="/dashboard" aria-label={"My account"} style={{"position":"absolute","left":1020,"top":64,"width":84,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":84,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"My account"}
-      </div>
-      </Link>
-      <Link to="/log-in" aria-label={"Log in"} style={{"position":"absolute","left":1120,"top":64,"width":44,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":44,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Log in"}
-      </div>
-      </Link>
-      <Link to="/sign-up" aria-label={"Sign up"} style={{"position":"absolute","left":1220,"top":64,"width":54,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":54,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Sign up"}
-      </div>
-      </Link>
-      <Link to="/admin-login" aria-label={"Admin"} style={{"position":"absolute","left":1320,"top":64,"width":45,"height":18,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":45,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Admin"}
-      </div>
-      </Link>
-      <div style={{"position":"absolute","left":0,"top":964,"width":1440,"height":60,"background":"rgba(46,36,36,1)","borderRadius":"0px 0px 0px 0px"}}></div>
-      <div style={{"position":"absolute","left":48,"top":986,"width":285,"height":16,"fontSize":13,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(251,246,236,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Noor Bridal  |  Rental policy  |  Contact  |  FAQs"}
-      </div>
-      <div style={{"position":"absolute","left":48,"top":140,"width":800,"height":790,"background":"rgba(255,255,255,1)","borderRadius":"20px 20px 20px 20px"}}></div>
-      <div style={{"position":"absolute","left":96,"top":180,"width":187,"height":48,"fontSize":40,"fontFamily":"'Cormorant Garamond', sans-serif","fontWeight":600,"color":"rgba(110,20,35,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Your details"}
-      </div>
-      <div style={{"position":"absolute","left":96,"top":270,"width":700,"height":52,"background":"rgba(255,255,255,1)","borderRadius":"8px 8px 8px 8px","boxShadow":"inset 0 0 0 1px rgba(234,223,207,1)"}}></div>
-      <div style={{"position":"absolute","left":112,"top":287,"width":42,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(122,106,102,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Name"}
-      </div>
-      <div style={{"position":"absolute","left":96,"top":344,"width":700,"height":52,"background":"rgba(255,255,255,1)","borderRadius":"8px 8px 8px 8px","boxShadow":"inset 0 0 0 1px rgba(234,223,207,1)"}}></div>
-      <div style={{"position":"absolute","left":112,"top":361,"width":45,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(122,106,102,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Phone"}
-      </div>
-      <div style={{"position":"absolute","left":96,"top":418,"width":700,"height":52,"background":"rgba(255,255,255,1)","borderRadius":"8px 8px 8px 8px","boxShadow":"inset 0 0 0 1px rgba(234,223,207,1)"}}></div>
-      <div style={{"position":"absolute","left":112,"top":435,"width":195,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(122,106,102,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Delivery or boutique pickup"}
-      </div>
-      <Link to="/payment" aria-label={"Continue to payment"} style={{"position":"absolute","left":96,"top":522,"width":320,"height":48,"display":"block","color":"inherit","textDecoration":"none","cursor":"pointer"}}>
-      <div style={{"position":"absolute","left":0,"top":0,"width":320,"height":48,"background":"rgba(110,20,35,1)","borderRadius":"24px 24px 24px 24px","overflow":"hidden"}}>
-        <div style={{"position":"absolute","left":0,"top":15,"width":320,"height":18,"fontSize":15,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(255,255,255,1)","textAlign":"center","whiteSpace":"pre-wrap","lineHeight":1.21}}>
-          {"Continue to payment"}
-        </div>
-      </div>
-      </Link>
-      <div style={{"position":"absolute","left":884,"top":140,"width":508,"height":790,"background":"rgba(255,255,255,1)","borderRadius":"20px 20px 20px 20px"}}></div>
-      <div style={{"position":"absolute","left":908,"top":164,"width":460,"height":560,"backgroundSize":"cover","backgroundPosition":"center","backgroundRepeat":"no-repeat","borderRadius":"12px 12px 12px 12px","backgroundImage":`url(${a4_jpg})`}}></div>
-      <div style={{"position":"absolute","left":908,"top":750,"width":208,"height":36,"fontSize":30,"fontFamily":"'Cormorant Garamond', sans-serif","fontWeight":600,"color":"rgba(46,36,36,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Zarnigar Lehenga"}
-      </div>
-      <div style={{"position":"absolute","left":908,"top":802,"width":226,"height":38,"fontSize":16,"fontFamily":"'Inter', sans-serif","fontWeight":400,"color":"rgba(122,106,102,1)","textAlign":"left","whiteSpace":"pre","lineHeight":1.21}}>
-        {"Rent Rs 12,000\nRefundable deposit Rs 10,000"}
-      </div>
-      <div style={{"position":"absolute","left":908,"top":157,"width":460,"height":593,"backgroundSize":"cover","backgroundPosition":"center","backgroundRepeat":"no-repeat","borderRadius":"12px 12px 12px 12px","backgroundImage":`url(${a1_jpg})`}}></div>
+    <div style={{minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#FBF6EC'}}>
+      <form onSubmit={book} style={{display: 'grid', gap: 14, width: 320, padding: 30, background: 'white', borderRadius: 20, border: '1px solid #A8843A'}}>
+        <h1 style={{color: '#6E1423', margin: 0}}>Book your dress</h1>
+        {!id && <p>Choose a dress from the collection first.</p>}
+        <label>Pickup date<br /><input type="date" name="start_date" required style={box} /></label>
+        <label>Return date<br /><input type="date" name="end_date" required style={box} /></label>
+        <button disabled={!id} style={{...box, background: '#6E1423', color: 'white'}}>Book now</button>
+        <b role="alert">{message}</b>
+        <Link to="/collection">Back to collection</Link>
+      </form>
     </div>
   );
 }
