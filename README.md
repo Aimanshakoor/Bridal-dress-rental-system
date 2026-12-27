@@ -18,7 +18,7 @@ The system stops two bookings of the same dress on overlapping dates.
 | Role | What it covers |
 |---|---|
 | Customer | Sign up, book and manage bookings |
-| Admin | Accept or reject bookings (through the API) |
+| Admin | Accept or reject bookings  |
 | Staff, Clothing Business, Delivery Company | Design screens only |
 
 ## Main screens
@@ -76,5 +76,5 @@ Then open `http://localhost:5173/#/log-in`
 
 Frontend is in the project root and the Laravel backend is in the `backend` folder.
 ## Team
-- Aiman Shakoor S2025065062
-- Aiman Naseer S2025065063
+- Aiman Shakoor S2025065062(requirements, screens, testing and GitHub setup)
+- Aiman Naseer S2025065063(user guide, testing notes and application screenshots)
