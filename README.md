@@ -77,4 +77,4 @@ Then open `http://localhost:5173/#/log-in`
 Frontend is in the project root and the Laravel backend is in the `backend` folder.
 ## Team
 - Aiman Shakoor S2025065062
-- Aiman Naseer  S2025065063
+- Aiman Naseer S2025065063
