@@ -10,7 +10,7 @@ export default function PageBooking() {
   async function book(e) {
     e.preventDefault();
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/bookings', {
+      const res = await fetch(import.meta.env.VITE_API_URL + '/api/bookings', {
         method: 'POST',
         headers: {Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer ' + localStorage.getItem('token')},
         body: JSON.stringify({dress_id: id, ...Object.fromEntries(new FormData(e.target))}),

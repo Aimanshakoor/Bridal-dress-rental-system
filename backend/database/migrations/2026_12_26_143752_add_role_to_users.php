@@ -17,7 +17,7 @@ return new class extends Migration
         DB::table('users')->insert([
             'name' => 'Admin',
             'email' => 'admin@example.com',
-            'password' => Hash::make('admin123'),
+            'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
             'role' => 'admin',
         ]);
     }
