@@ -17,7 +17,7 @@ The system stops two bookings of the same dress on overlapping dates.
 
 ### Live Application
 - **Frontend Deployment:** https://aimanshakoor.github.io/Bridal-dress-rental-system/
-- **Backend API (Railway):** https://bridal-dress-rental-system-production.up.railway.app
+- **Backend API (Railway):** https://bridal-dress-rental-system-production.up.railway.app](https://railway.com/project/d839d0c8-18f0-4534-b000-9f6fe151e99d?
 - **Database Hosting:** Railway MySQL Database (managed database; connection details are private).
 
 ### Project Management & Communication
