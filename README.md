@@ -17,7 +17,7 @@ The system stops two bookings of the same dress on overlapping dates.
 
 ### Live Application
 - **Frontend Deployment:** https://aimanshakoor.github.io/Bridal-dress-rental-system/
-- **Backend API (Railway):** https://bridal-dress-rental-system-production.up.railway.app](https://railway.com/project/d839d0c8-18f0-4534-b000-9f6fe151e99d?
+- **Backend API (Railway):** https://railway.com/project/d839d0c8-18f0-4534-b000-9f6fe151e99d
 - **Database Hosting:** Railway MySQL Database (managed database; connection details are private).
 
 ### Project Management & Communication
@@ -25,7 +25,7 @@ The system stops two bookings of the same dress on overlapping dates.
 - **Slack Workspace:** https://app.slack.com/client/T0D06EUH3BM/C0D172XGPSL
 
 ### UI/UX Design & Prototypes
-- **Figma Screens:** https://www.figma.com/design/npC4VdNNcs7O2aKb3QM2wm/Untitled?t=9grpxTYPycq02Kn1-0
+- **Figma Screens:** https://www.figma.com/proto/npC4VdNNcs7O2aKb3QM2wm/Untitled?node-id=6-2&p=f&t=EEkcpxylcFK1PGqE-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A2&show-proto-sidebar=1
 
 ### Source Code
 - **GitHub Repository:** https://github.com/Aimanshakoor/Bridal-dress-rental-system
