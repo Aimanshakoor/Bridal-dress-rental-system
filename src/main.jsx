@@ -1,3 +1,4 @@
+import './responsive.css';
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {HashRouter,Routes,Route,Link,Navigate} from 'react-router-dom';
@@ -8,6 +9,7 @@ import PageForgotPassword from './pages/PageForgotPassword';
 import PageDashboard from './pages/PageDashboard';
 import PageCollection from './pages/PageCollection';
 import PageDressDetails from './pages/PageDressDetails';
+import PageDressDetailsDynamic from './pages/PageDressDetailsDynamic';
 import PageAvailability from './pages/PageAvailability';
 import PageBooking from './pages/PageBooking';
 import PagePayment from './pages/PagePayment';
@@ -51,6 +53,7 @@ createRoot(document.getElementById('root')).render(<HashRouter><Routes>
   <Route path="/dashboard" element={<PageDashboard/>}/>
   <Route path="/collection" element={<PageCollection/>}/>
   <Route path="/dress-details" element={<PageDressDetails/>}/>
+  <Route path="/dress/:slug" element={<PageDressDetailsDynamic/>}/>
   <Route path="/availability" element={<PageAvailability/>}/>
   <Route path="/booking" element={<PageBooking/>}/>
   <Route path="/payment" element={<PagePayment/>}/>
@@ -87,23 +90,3 @@ createRoot(document.getElementById('root')).render(<HashRouter><Routes>
   <Route path="/screens" element={<All/>}/>
   <Route path="*" element={<Navigate to="/home"/>}/>
 </Routes></HashRouter>);
-document.addEventListener('click', e => {
-  const el = e.target;
-  if (el.textContent !== 'View details' || el.closest('a')) return;
-  const pages = {
-    'Zarnigar Lehenga': '/dress-details',
-    'Mehrunisa Maxi': '/dress-details-mehrunisa-maxi',
-    'Basanti Gharara': '/dress-details-basanti-gharara',
-    'Noorjahan Peshwas': '/dress-details-noorjahan-peshwas',
-  };
-  const name = [...el.parentElement.children].find(c => pages[c.textContent] && c.style.left === el.style.left);
-  if (name) window.location.hash = pages[name.textContent];
-});
-document.addEventListener('click', e => {
-  if (e.target.textContent !== 'Check availability') return;
-  e.preventDefault();
-  e.stopPropagation();
-  const names = {'mehrunisa': 'Mehrunisa Maxi', 'basanti': 'Basanti Gharara', 'noorjahan': 'Noorjahan Peshwas'};
-  const key = Object.keys(names).find(k => window.location.hash.includes(k));
-  window.location.hash = '/availability?dress=' + encodeURIComponent(names[key] || 'Zarnigar Lehenga');
-}, true);

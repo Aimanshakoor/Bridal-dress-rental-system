@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {Link, useSearchParams} from 'react-router-dom';
 
-const API = import.meta.env.VITE_API_URL + '/api';
+const API = 'http://127.0.0.1:8000/api';
 
 export default function PageAvailability() {
   const [params] = useSearchParams();

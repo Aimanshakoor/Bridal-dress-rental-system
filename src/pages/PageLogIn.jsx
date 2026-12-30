@@ -10,7 +10,7 @@ export function AuthForm({signup}) {
     e.preventDefault();
     setMessage('Please wait...');
     try {
-      const res = await fetch(import.meta.env.VITE_API_URL + '/api/' + (signup ? 'register' : 'login'), {
+      const res = await fetch('http://127.0.0.1:8000/api/' + (signup ? 'register' : 'login'), {
         method: 'POST',
         headers: {Accept: 'application/json', 'Content-Type': 'application/json'},
         body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
