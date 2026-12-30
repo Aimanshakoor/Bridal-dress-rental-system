@@ -13,6 +13,22 @@ This is a university Software Engineering project.
 - Change or cancel a booking while it is still "Requested"
 
 The system stops two bookings of the same dress on overlapping dates.
+## Project Links
+
+### Live Application
+- **Frontend Deployment:** https://aimanshakoor.github.io/Bridal-dress-rental-system/
+- **Backend API (Railway):** https://bridal-dress-rental-system-production.up.railway.app
+- **Database Hosting:** Railway MySQL Database (managed database; connection details are private).
+
+### Project Management & Communication
+- **Jira Project:** https://aiman-umt-1234.atlassian.net/jira/software/projects/BADRMS/boards/6/backlog
+- **Slack Workspace:** https://app.slack.com/client/T0D06EUH3BM/C0D172XGPSL
+
+### UI/UX Design & Prototypes
+- **Figma Screens:** [Add Figma Design Link]
+
+### Source Code
+- **GitHub Repository:** https://github.com/Aimanshakoor/Bridal-dress-rental-system
 
 ## User roles
 | Role | What it covers |
