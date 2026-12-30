@@ -25,7 +25,7 @@ The system stops two bookings of the same dress on overlapping dates.
 - **Slack Workspace:** https://app.slack.com/client/T0D06EUH3BM/C0D172XGPSL
 
 ### UI/UX Design & Prototypes
-- **Figma Screens:** [Add Figma Design Link]
+- **Figma Screens:** https://www.figma.com/design/npC4VdNNcs7O2aKb3QM2wm/Untitled?t=9grpxTYPycq02Kn1-0
 
 ### Source Code
 - **GitHub Repository:** https://github.com/Aimanshakoor/Bridal-dress-rental-system
